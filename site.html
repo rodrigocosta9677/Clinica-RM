@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica RM | Robson Parreira &amp; Rodrigo G. — Saúde e Bem-Estar</title>
+  <style>
+    :root { --navy:#0a2540; --navy-dark:#06182c; --teal:#0d9488; --teal-light:#14b8a6; --teal-soft:#f0fdfa; --gold:#d97706; --bg:#f8fafc; --white:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; --whatsapp:#16a34a; --whatsapp-hover:#15803d; --radius:16px; --shadow:0 10px 25px -5px rgba(10,37,64,.08),0 4px 10px -6px rgba(10,37,64,.05); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+    a { text-decoration:none; color:inherit; }
+    header { background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+    .container { max-width:1140px; margin:0 auto; padding:0 20px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:76px; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-icon { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,var(--navy),var(--teal)); color:var(--white); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; letter-spacing:-.5px; flex-shrink:0; }
+    .brand-text strong { display:block; font-size:18px; color:var(--navy); line-height:1.1; }
+    .brand-text span { display:block; font-size:12px; color:var(--teal); font-weight:600; }
+    .nav-links { display:flex; gap:24px; font-size:15px; font-weight:500; color:var(--text); }
+    .nav-links a:hover { color:var(--teal); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:12px; font-weight:600; font-size:15px; cursor:pointer; border:none; transition:.2s ease; }
+    .btn-whatsapp { background:var(--whatsapp); color:var(--white); box-shadow:0 4px 14px rgba(22,163,74,.25); }
+    .btn-whatsapp:hover { background:var(--whatsapp-hover); transform:translateY(-1px); }
+    .btn-outline { background:rgba(255,255,255,.12); color:var(--white); border:1px solid rgba(255,255,255,.3); }
+    .btn-outline:hover { background:rgba(255,255,255,.2); }
+    .btn-navy { background:var(--navy); color:var(--white); width:100%; }
+    .btn-navy:hover { background:var(--teal); }
+    .hero { background:radial-gradient(circle at top right,#134e4a 0%,var(--navy) 55%,var(--navy-dark) 100%); color:var(--white); padding:72px 0 84px; position:relative; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+    .badge { display:inline-flex; align-items:center; gap:8px; background:rgba(20,184,166,.18); border:1px solid rgba(20,184,166,.4); color:#5eead4; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:20px; }
+    .hero h1 { font-size:clamp(28px,4vw,44px); line-height:1.15; margin-bottom:18px; font-weight:800; }
+    .hero p { font-size:17px; color:#cbd5e1; margin-bottom:28px; max-width:580px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:28px; }
+    .hero-highlights { display:flex; flex-wrap:wrap; gap:20px; font-size:14px; color:#99f6e4; }
+    .hero-card { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:20px; padding:28px; backdrop-filter:blur(10px); }
+    .hero-card h3 { font-size:19px; margin-bottom:14px; color:#5eead4; }
+    .hero-card ul { list-style:none; display:grid; gap:12px; font-size:14px; color:#e2e8f0; }
+    .hero-card li { display:flex; align-items:flex-start; gap:10px; }
+    section { padding:72px 0; }
+    .section-header { text-align:center; max-width:680px; margin:0 auto 40px; }
+    .section-header h2 { font-size:clamp(24px,3vw,34px); color:var(--navy); margin-bottom:10px; }
+    .section-header p { color:var(--muted); font-size:16px; }
+    .filters { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:36px; }
+    .filter-btn { padding:9px 18px; border-radius:999px; border:1px solid var(--border); background:var(--white); color:var(--text); font-weight:600; font-size:14px; cursor:pointer; transition:.2s; }
+    .filter-btn.active,.filter-btn:hover { background:var(--navy); color:var(--white); border-color:var(--navy); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:24px; }
+    .card { background:var(--white); border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow); padding:26px; display:flex; flex-direction:column; justify-content:space-between; transition:transform .2s ease; }
+    .card:hover { transform:translateY(-4px); }
+    .card-tag { display:inline-block; background:var(--teal-soft); color:var(--teal); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:12px; text-transform:uppercase; letter-spacing:.4px; }
+    .card h3 { font-size:20px; color:var(--navy); margin-bottom:10px; line-height:1.3; }
+    .card-desc { font-size:14px; color:var(--muted); margin-bottom:16px; }
+    .card-list { list-style:none; margin-bottom:20px; display:grid; gap:8px; font-size:14px; color:var(--text); }
+    .card-list li { padding-left:20px; position:relative; }
+    .card-list li::before { content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:800; }
+    .bonus-box { background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:13px; padding:10px 12px; border-radius:10px; margin-bottom:18px; font-weight:500; }
+    .card-footer { border-top:1px solid var(--border); padding-top:16px; margin-top:auto; }
+    .modality-note { font-size:12px; color:var(--teal); font-weight:600; margin-bottom:12px; display:block; }
+    .info-section { background:var(--white); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .steps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+    .step-card { background:var(--bg); padding:24px; border-radius:var(--radius); border:1px solid var(--border); }
+    .step-num { width:36px; height:36px; border-radius:10px; background:var(--navy); color:var(--white); font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+    .step-card h4 { color:var(--navy); margin-bottom:6px; font-size:17px; }
+    .step-card p { font-size:14px; color:var(--muted); }
+    .booking-box { background:var(--white); border-radius:20px; border:1px solid var(--border); box-shadow:var(--shadow); padding:36px; max-width:720px; margin:0 auto; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+    .form-group { display:flex; flex-direction:column; gap:6px; }
+    .form-group.full { grid-column:1/-1; }
+    label { font-size:14px; font-weight:600; color:var(--navy); }
+    input,select,textarea { width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border); font-size:15px; font-family:inherit; color:var(--text); background:var(--bg); }
+    input:focus,select:focus,textarea:focus { outline:2px solid var(--teal); background:var(--white); }
+    footer { background:var(--navy-dark); color:#cbd5e1; padding:48px 0 32px; font-size:14px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:32px; margin-bottom:32px; }
+    footer h4 { color:var(--white); font-size:17px; margin-bottom:12px; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:20px; text-align:center; font-size:13px; color:#94a3b8; }
+    .floating-wa { position:fixed; bottom:22px; right:22px; background:var(--whatsapp); color:var(--white); padding:14px 20px; border-radius:999px; font-weight:700; font-size:14px; box-shadow:0 10px 25px rgba(22,163,74,.4); z-index:99; display:flex; align-items:center; gap:8px; }
+    .floating-wa:hover { background:var(--whatsapp-hover); }
+    @media (max-width:820px) { .hero-grid { grid-template-columns:1fr; } .nav-links { display:none; } .form-grid { grid-template-columns:1fr; } .booking-box { padding:24px; } }
+  </style>
+</head>
+<body>
+  <header><div class="container nav">
+    <a href="#" class="brand"><div class="brand-icon">RM</div><div class="brand-text"><strong>Clínica RM</strong><span>Robson Parreira &amp; Rodrigo G.</span></div></a>
+    <nav class="nav-links"><a href="#servicos">Especialidades e Serviços</a><a href="#como-funciona">Como Funciona</a><a href="#agendar">Agendamento</a></nav>
+    <a href="https://wa.me/5575999428243?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cl%C3%ADnica%20RM%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-whatsapp">Agendar no WhatsApp</a>
+  </div></header>
+
+  <section class="hero"><div class="container hero-grid">
+    <div><div class="badge">🩺 Atendimento Online e Presencial • Mesmo Valor</div><h1>Cuidado médico especializado, acessível e resolutivo para você e sua família.</h1><p>Na <strong>Clínica RM</strong>, unimos avaliação clínica detalhada, transparência nos custos de tratamento e acompanhamento humanizado em cada etapa da sua saúde.</p><div class="hero-actions"><a href="#agendar" class="btn btn-whatsapp">Iniciar Atendimento Agora</a><a href="#servicos" class="btn btn-outline">Ver Serviços e Consultas</a></div><div class="hero-highlights"><span>✔ Receituário Simples e Controlado</span><span>✔ Planejamento financeiro de medicações</span><span>✔ Retorno rápido pelo WhatsApp</span></div></div>
+    <div class="hero-card"><h3>Por que escolher a Clínica RM?</h3><ul><li><strong>Transparência desde o 1º dia:</strong> Apresentamos os custos iniciais das medicações e encontramos a opção que cabe no seu bolso e na sua necessidade.</li><li><strong>Flexibilidade total:</strong> O mesmo valor e dedicação tanto na teleconsulta (online) quanto no atendimento presencial.</li><li><strong>Acompanhamento completo:</strong> Neurologia adulto, neuropediatria, emagrecimento, plantão médico e renovação segura de receitas.</li><li><strong>Atendimento ágil:</strong> Deixe sua mensagem no WhatsApp que logo retornaremos com a solução.</li></ul></div>
+  </div></section>
+
+  <section id="servicos"><div class="container"><div class="section-header"><h2>Nossos Serviços e Especialidades</h2><p>Escolha o atendimento ideal para a sua necessidade e fale diretamente com a nossa equipe pelo WhatsApp.</p></div><div class="filters"><button class="filter-btn active" onclick="filtrar('todos',this)">Todos os Serviços</button><button class="filter-btn" onclick="filtrar('tratamentos',this)">Início de Tratamento</button><button class="filter-btn" onclick="filtrar('pronto',this)">Consulta Avulsa</button><button class="filter-btn" onclick="filtrar('receitas',this)">Renovação de Receitas</button></div>
+    <div class="services-grid" id="lista-servicos">
+      <article class="card" data-cat="tratamentos"><div><span class="card-tag">Início de Tratamento</span><h3>Consulta: Início do Processo de Emagrecimento</h3><p class="card-desc">Já iniciamos com a melhor estratégia e avaliamos os custos iniciais de medicação, encontrando o que melhor se encaixa no seu bolso e necessidade.</p><ul class="card-list"><li>Avaliação metabólica e estratégia personalizada</li><li>Análise de custo-benefício das medicações</li><li>Acompanhamento médico seguro e sustentável</li><li>Solicitação de exames e prescrição adequada</li></ul></div><div class="card-footer"><span class="modality-note">💻🏥 Mesmo valor tanto online quanto presencial</span><button class="btn btn-navy" onclick="agendarServico('Consulta: Início do Processo de Emagrecimento')">Agendar Emagrecimento</button></div></article>
+      <article class="card" data-cat="tratamentos"><div><span class="card-tag">Início de Tratamento</span><h3>Início de Tratamento Neurológico Adulto</h3><p class="card-desc">Avaliação clínica detalhada e plano terapêutico individualizado com orientação clara sobre custos e acesso às medicações.</p><ul class="card-list"><li>Dores de cabeça recorrentes e enxaquecas</li><li>Distúrbios do sono e insônia</li><li>Memória, atenção e foco (TDAH adulto)</li><li>Quadros de ansiedade e controle de crises</li><li>Perda do hábito de fumar (cessação do tabagismo)</li></ul></div><div class="card-footer"><span class="modality-note">💻🏥 Mesmo valor tanto online quanto presencial</span><button class="btn btn-navy" onclick="agendarServico('Início de Tratamento Neurológico Adulto')">Agendar Neurologia Adulto</button></div></article>
+      <article class="card" data-cat="tratamentos"><div><span class="card-tag">Início de Tratamento Infantil</span><h3>Especialista em Neuropediatria</h3><p class="card-desc">Cuidado especializado e escuta acolhedora aos pais e à criança para investigação e acompanhamento do neurodesenvolvimento infantil.</p><ul class="card-list"><li>Transtorno do Espectro Autista (TEA) e atrasos motores/fala</li><li>Dificuldades escolares, atenção e hiperatividade (TDAH)</li><li>Enxaquecas na infância e distúrbios do sono infantil</li><li>Controle de crises convulsivas, epilepsias e ansiedade infantil</li></ul><div class="bonus-box">🎁 <strong>Bônus Incluso:</strong> Direito a 1 consulta gratuita por mês com psicóloga especialista indicada por nós para auxiliar a criança e a família.</div></div><div class="card-footer"><span class="modality-note">💻🏥 Mesmo valor tanto online quanto presencial</span><button class="btn btn-navy" onclick="agendarServico('Início de Tratamento com Especialista em Neuropediatria')">Agendar Neuropediatria</button></div></article>
+      <article class="card" data-cat="pronto"><div><span class="card-tag">Pronto Atendimento</span><h3>Consulta Avulsa com Plantonista</h3><p class="card-desc">Atendimento médico rápido e resolutivo sem enfrentar filas de pronto-socorro, com conduta clínica imediata.</p><ul class="card-list"><li>Gripes, resfriados, febre e dores de garganta</li><li>Dores musculares, abdominais e desconfortos gástricos</li><li>Crises alérgicas e alterações leves de pressão/glicemia</li><li>Prescrição médica e emissão de atestado quando indicado</li></ul></div><div class="card-footer"><span class="modality-note">💻🏥 Mesmo valor tanto online quanto presencial</span><button class="btn btn-navy" onclick="agendarServico('Consulta Avulsa com Plantonista')">Agendar Consulta Avulsa</button></div></article>
+      <article class="card" data-cat="receitas"><div><span class="card-tag">Receituário</span><h3>Renovação de Receituário Simples</h3><p class="card-desc">Praticidade e segurança para dar continuidade ao seu tratamento de uso contínuo sem interromper suas medicações.</p><ul class="card-list"><li>Avaliação médica da prescrição anterior</li><li>Medicações de uso contínuo e controle metabólico</li><li>Receita digital válida em todo o Brasil ou física</li></ul></div><div class="card-footer"><span class="modality-note">⚡ Atendimento ágil online ou presencial</span><button class="btn btn-navy" onclick="agendarServico('Renovação de Receituário Simples')">Solicitar Renovação Simples</button></div></article>
+      <article class="card" data-cat="receitas"><div><span class="card-tag">Receituário Especial</span><h3>Renovação de Receita Amarela e Azul</h3><p class="card-desc">Avaliação médica criteriosa e emissão segura de Notificações de Receita A (Amarela) e B (Azul) conforme normas sanitárias vigentes.</p><ul class="card-list"><li>Análise do histórico clínico e evolução do tratamento</li><li>Orientações sobre retirada e validade do receituário</li><li>Acompanhamento seguro para medicações controladas</li></ul></div><div class="card-footer"><span class="modality-note">📋 Mediante avaliação clínica médica</span><button class="btn btn-navy" onclick="agendarServico('Renovação de Receituário Amarelo / Azul')">Solicitar Avaliação de Receita</button></div></article>
+    </div>
+  </div></section>
+
+  <section id="como-funciona" class="info-section"><div class="container"><div class="section-header"><h2>Como funciona o atendimento</h2><p>Simples, transparente e pensado para resolver a sua necessidade sem burocracia.</p></div><div class="steps-grid"><div class="step-card"><div class="step-num">1</div><h4>Escolha o Serviço</h4><p>Selecione a especialidade, consulta avulsa ou renovação de receita e envie sua mensagem no WhatsApp.</p></div><div class="step-card"><div class="step-num">2</div><h4>Online ou Presencial</h4><p>Você escolhe como prefere ser atendido — ambos possuem exatamente o mesmo valor e qualidade.</p></div><div class="step-card"><div class="step-num">3</div><h4>Plano e Custos Claros</h4><p>Avaliamos seu histórico e orientamos sobre as melhores opções de medicação conforme seu orçamento.</p></div><div class="step-card"><div class="step-num">4</div><h4>Receitas e Suporte</h4><p>Receba suas prescrições, pedidos de exames e orientações com total segurança para iniciar seu tratamento.</p></div></div></div></section>
+
+  <section id="agendar"><div class="container"><div class="section-header"><h2>Agende sua Consulta</h2><p>Preencha os dados abaixo para iniciar seu atendimento direto no WhatsApp da Clínica RM.</p></div><div class="booking-box"><form onsubmit="enviarWhatsApp(event)"><div class="form-grid"><div class="form-group"><label for="nome">Nome do Paciente *</label><input type="text" id="nome" placeholder="Digite o nome completo" required /></div><div class="form-group"><label for="modalidade">Modalidade de Atendimento *</label><select id="modalidade" required><option value="Online (Teleconsulta)">Online (Teleconsulta) — Mesmo valor</option><option value="Presencial">Presencial — Mesmo valor</option></select></div><div class="form-group full"><label for="servico">Serviço Desejado *</label><select id="servico" required><option value="Consulta: Início do Processo de Emagrecimento">Consulta: Início do Processo de Emagrecimento</option><option value="Início de Tratamento Neurológico Adulto">Início de Tratamento Neurológico Adulto</option><option value="Início de Tratamento com Especialista em Neuropediatria">Início de Tratamento com Especialista em Neuropediatria</option><option value="Consulta Avulsa com Plantonista">Consulta Avulsa com Plantonista</option><option value="Renovação de Receituário Simples">Renovação de Receituário Simples</option><option value="Renovação de Receituário Amarelo / Azul">Renovação de Receituário Amarelo / Azul</option></select></div><div class="form-group full"><label for="obs">Observações (opcional)</label><textarea id="obs" rows="3" placeholder="Conte brevemente o motivo da consulta ou dúvida..."></textarea></div></div><button type="submit" class="btn btn-whatsapp" style="width:100%;font-size:16px;padding:15px;">📲 Enviar Solicitação pelo WhatsApp</button></form></div></div></section>
+
+  <footer><div class="container"><div class="footer-grid"><div><h4>Clínica RM</h4><p>Robson Parreira &amp; Rodrigo G.<br>Deixe sua mensagem que logo retornaremos com a solução.</p></div><div><h4>Atendimento</h4><p>Consultas Online e Presenciais<br>Mesmo valor em ambas as modalidades.</p></div><div><h4>Contato Direto</h4><p>WhatsApp: (75) 99942-8243<br>Agendamentos e informações pelo nosso canal oficial.</p></div></div><div class="footer-bottom">© 2026 Clínica RM — Robson Parreira &amp; Rodrigo G. Todos os direitos reservados.</div></div></footer>
+  <a href="https://wa.me/5575999428243?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20na%20Cl%C3%ADnica%20RM." target="_blank" rel="noopener" class="floating-wa">💬 WhatsApp Clínica RM</a>
+
+  <script>
+    const CLINICA_WHATSAPP="5575999428243";
+    function filtrar(categoria,botao){document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));botao.classList.add("active");document.querySelectorAll("#lista-servicos .card").forEach(card=>{card.style.display=(categoria==="todos"||card.dataset.cat===categoria)?"flex":"none";});}
+    function agendarServico(nomeServico){const select=document.getElementById("servico");select.value=nomeServico;document.getElementById("agendar").scrollIntoView({behavior:"smooth"});document.getElementById("nome").focus();}
+    function enviarWhatsApp(e){e.preventDefault();const nome=document.getElementById("nome").value.trim();const modalidade=document.getElementById("modalidade").value;const servico=document.getElementById("servico").value;const obs=document.getElementById("obs").value.trim();let texto="Olá, Clínica RM! Gostaria de solicitar um atendimento:\n\n";texto+=`*Paciente:* ${nome}\n`;texto+=`*Serviço:* ${servico}\n`;texto+=`*Modalidade:* ${modalidade}\n`;if(obs){texto+=`*Observações:* ${obs}\n`;}const url=`https://wa.me/${CLINICA_WHATSAPP}?text=${encodeURIComponent(texto)}`;window.open(url,"_blank");}
+  </script>
+</body>
+</html>
